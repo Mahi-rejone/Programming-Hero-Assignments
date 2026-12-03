@@ -18,12 +18,20 @@ const signup = async (req: Request, res: Response, next: NextFunction) => {
 const login=async (req: Request, res: Response, next: NextFunction) => {
   try{
     const result= await authService.loginUserIntoDB(req.body);
+    const {refresh_token, ...user_data } = result
+
+    res.cookie("refresh_token", refresh_token, {
+      secure: false,
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+    });
 
   sendResponse(res, {
     statusCode: 200,
     success: true,
     message: "Login successful",
-    data: result,
+    data: user_data,
   });
   }
   catch(error){
@@ -33,6 +41,12 @@ const login=async (req: Request, res: Response, next: NextFunction) => {
 const generateAccessToken = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const result = await authService.generateJWTToken(req.cookies.refresh_token);
+    res.cookie("access_token", result, {
+      secure: false,
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+    });
     sendResponse(res, {
       statusCode: 200,
       success: true,

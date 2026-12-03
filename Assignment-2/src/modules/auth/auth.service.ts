@@ -70,14 +70,14 @@ const loginUserIntoDB = async (payload: ILogin) => {
   const options: SignOptions = {
     expiresIn: env_config.jwt_expires_in,
   };
-  const access_token = jwt.sign(jwt_payload, env_config.jwt_secret, options);
+  const token = jwt.sign(jwt_payload, env_config.jwt_secret, options);
   const refresh_token = jwt.sign(
     jwt_payload,
     env_config.jwt_refresh_secret,
     { expiresIn: env_config.jwt_refresh_expires_in },
   );  
   return {
-    access_token,
+    token,
     refresh_token,
     user: {
       id: user.id,
