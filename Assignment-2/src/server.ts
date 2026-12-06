@@ -8,6 +8,7 @@ const main = async () => {
     console.log(`The server is running on the port ${env_config.port}`);
   });
 };
+
 main().catch((error) => {
   console.error(error);
   process.exit(1);
