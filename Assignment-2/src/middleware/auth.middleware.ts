@@ -1,10 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
-import jwt from "jsonwebtoken";
-import {env_config} from "../config/env";
+import jwt, { type JwtPayload } from "jsonwebtoken";
+import { env_config } from "../config/env";
 import { pool } from "../db";
 import type { Role } from "../types";
 import AppError from "../utils/app_error";
-
 
 const auth = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
@@ -18,14 +17,26 @@ const auth = (...roles: Role[]) => {
       if (token.startsWith("Bearer ")) {
         token = token.slice(7, token.length).trim();
       }
-      const decodedToken = jwt.verify(token, env_config.jwt_secret) as jwt.JwtPayload;
-
-      const user =await pool.query("SELECT * FROM users WHERE id = $1", [decodedToken.id]);
-      if (user.rowCount === 0) {
-        throw new AppError(404, "User not found");
+      let decodedToken: jwt.JwtPayload;
+      try {
+        decodedToken = jwt.verify(
+          token,
+          env_config.jwt_secret,
+        ) as jwt.JwtPayload;
+      } catch {
+        throw new AppError(401, "Unauthorized: Invalid or expired token ");
       }
-      if (!roles.includes(user.rows[0].role)) {
-        throw new AppError(403, "Insufficient permissions");
+      if (!Number.isInteger(decodedToken)) {
+        throw new AppError(401, "Unauthorized: Invalid token payload ");
+      }
+      const user = await pool.query("SELECT * FROM users WHERE id = $1", [
+        decodedToken.id,
+      ]);
+      if (user.rowCount === 0) {
+        throw new AppError(404, "Unauthorized: User not found");
+      }
+      if (!roles.includes(user.rows[0].role && roles.length > 0)) {
+        throw new AppError(403, "Unauthorized: Insufficient permissions");
       }
       req.user = {
         id: user.rows[0].id,

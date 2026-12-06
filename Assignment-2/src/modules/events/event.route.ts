@@ -16,13 +16,13 @@ router.get("/", eventController.getAllEvents);
 router.get("/:id", eventController.getSingleEvent);
 
 router.patch(
-    ":id",
-    auth("organizer"),
+    "/:id",
+    auth(),
     validateRequest(eventValidation.updateEventSchema),
     eventController.updateEvent,
 )
 router.delete(
-    ":id",auth("organizer"),
+    "/:id",auth(),
     eventController.deleteEvent,
 )
 export const eventRouter =router;

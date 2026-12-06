@@ -5,6 +5,7 @@ import {
 } from "./event.interface";
 import { pool } from "../../db";
 import AppError from "../../utils/app_error";
+import type { Role } from "../../types";
 
 const createEventintoDB = async (
   organizerId: number,
@@ -108,6 +109,7 @@ const UPDATABLE_FIELDS = [
 const updateEventIntoDB = async (
   id: number,
   userId: number,
+  role: Role,
   payload: IUpdateEvent,
 ) => {
   const found = await pool.query<IEvent>("SELECT * FROM events WHERE id = $1", [
@@ -120,8 +122,8 @@ const updateEventIntoDB = async (
     throw new AppError(404, "Event not found");
   }
 
-  if (event.organizer_id !== userId) {
-    throw new AppError(403, "You can only update your own events");
+  if (role !== "organizer" || event.organizer_id !== userId) {
+    throw new AppError(403, "You can only modify your own events");
   }
 
   const sets: string[] = [];
