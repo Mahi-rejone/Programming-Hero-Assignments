@@ -7,6 +7,7 @@ import { pool } from "../../db";
 import AppError from "../../utils/app_error";
 import type { Role } from "../../types";
 
+
 const createEventintoDB = async (
   organizerId: number,
   payload: ICreateEvent,
@@ -121,8 +122,7 @@ const updateEventIntoDB = async (
   if (!event) {
     throw new AppError(404, "Event not found");
   }
-
-  if (role !== "organizer" || event.organizer_id !== userId) {
+  if (role !== "organizer" || Number(event.organizer_id) !== userId) {
     throw new AppError(403, "You can only modify your own events");
   }
 
@@ -181,7 +181,11 @@ const updateEventIntoDB = async (
   return updatedEvent;
 };
 
-const deleteEventFromDB = async (id: number, userId: number) => {
+const deleteEventFromDB = async (
+  id: number, 
+  userId: number,
+  role: Role,
+) => {
   const found = await pool.query<IEvent>("SELECT * FROM events WHERE id = $1", [
     id,
   ]);
@@ -191,7 +195,7 @@ const deleteEventFromDB = async (id: number, userId: number) => {
   if (!event) {
     throw new AppError(404, "Event not found");
   }
-  if (event.organizer_id !== userId) {
+  if (role !== "organizer" || Number(event.organizer_id) !== userId) {
     throw new AppError(403, "You can only delete your own events");
   }
   const confirmed = await pool.query(

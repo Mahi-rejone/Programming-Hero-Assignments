@@ -26,7 +26,7 @@ const auth = (...roles: Role[]) => {
       } catch {
         throw new AppError(401, "Unauthorized: Invalid or expired token ");
       }
-      if (!Number.isInteger(decodedToken)) {
+      if (!Number.isInteger(decodedToken.id)) {
         throw new AppError(401, "Unauthorized: Invalid token payload ");
       }
       const user = await pool.query("SELECT * FROM users WHERE id = $1", [
@@ -35,9 +35,9 @@ const auth = (...roles: Role[]) => {
       if (user.rowCount === 0) {
         throw new AppError(404, "Unauthorized: User not found");
       }
-      if (!roles.includes(user.rows[0].role && roles.length > 0)) {
+      if (roles.length > 0 && !roles.includes(user.rows[0].role)) {
         throw new AppError(403, "Unauthorized: Insufficient permissions");
-      }
+      } 
       req.user = {
         id: user.rows[0].id,
         role: user.rows[0].role,
