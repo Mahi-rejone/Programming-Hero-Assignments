@@ -11,22 +11,18 @@ type ILogin = z.infer<typeof authValidation.login_validation_schema>;
 
 const signupUserIntoDB = async (payload: ISignup) => {
   const { name, email, password, role } = payload;
-
   const existing = await pool.query(`SELECT id FROM users WHERE email=$1`, [
     email,
   ]);
-
   if (existing.rowCount) {
-    throw new AppError(409, "Email already registered", [
+    throw new AppError(409, "Invalid email or password", [
       {
         field: "email",
         message: "This email is already registered",
       },
     ]);
   }
-
   const hashPassword = await bcrypt.hash(password, 10);
-
   const result = await pool.query(
     `
     INSERT INTO users (name, email, password, role)
@@ -35,18 +31,16 @@ const signupUserIntoDB = async (payload: ISignup) => {
     `,
     [name, email, hashPassword, role ?? null],
   );
-
   return result.rows[0];
 };
 
 const loginUserIntoDB = async (payload: ILogin) => {
   const { email, password } = payload;
-
   const result = await pool.query(`select * from users where email = $1`, [
     email,
   ]);
   if (result.rowCount === 0) {
-    throw new AppError(401, "Invalid credentials", [
+    throw new AppError(401, "Invalid email or password", [
       {
         field: "email",
         message: "No user found with this email",
@@ -56,29 +50,23 @@ const loginUserIntoDB = async (payload: ILogin) => {
   const user = result.rows[0];
   const is_password_valid = await bcrypt.compare(password, user.password);
   if (!is_password_valid) {
-    throw new AppError(401, "Invalid credentials", [
+    throw new AppError(401, "Invalid email or password", [
       {
         field: "password",
         message: "Incorrect password",
       },
     ]);
   }
-  const jwt_payload = {
+  const jwt_payload ={
     id: user.id,
     role: user.role,  
   };
-  const options: SignOptions = {
+  const options: SignOptions ={
     expiresIn: env_config.jwt_expires_in,
   };
-  const token = jwt.sign(jwt_payload, env_config.jwt_secret, options);
-  const refresh_token = jwt.sign(
-    jwt_payload,
-    env_config.jwt_refresh_secret,
-    { expiresIn: env_config.jwt_refresh_expires_in },
-  );  
-  return {
+  const token =jwt.sign(jwt_payload, env_config.jwt_secret, options);
+  return{
     token,
-    refresh_token,
     user: {
       id: user.id,
       name: user.name,
@@ -87,39 +75,7 @@ const loginUserIntoDB = async (payload: ILogin) => {
     },
   };
 };
-
-const generateJWTToken = async (token: string) => {
-  if (!token) {
-    throw new AppError(400, "Token is required");
-  }
-  const decoded = (await jwt.verify(
-    token,
-    env_config.jwt_refresh_secret,
-  )) as JwtPayload;
-
-  const result = await pool.query(`SELECT * FROM users WHERE id = $1`, [
-    decoded.id,
-  ]);
-  if (result.rowCount === 0) {
-    throw new AppError(404, "User not found");
-  }
-  if (result.rows[0].role !== decoded.role) {
-    throw new AppError(403, "Invalid role for the user");
-  }
-
-  const user = result.rows[0];
-  const jwt_payload = {
-    id: user.id,
-    role: user.role,
-  };
-    const options: SignOptions = {
-      expiresIn: "1h",
-    };
-  const access_token = jwt.sign(jwt_payload, env_config.jwt_secret, options);
-  return access_token;
-};
 export const authService = {
   signupUserIntoDB,
   loginUserIntoDB,
-  generateJWTToken,
 };

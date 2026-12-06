@@ -9,7 +9,13 @@ const globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => {
       errors: err.error,
     });
   }
-
+  if (err?.type === "entity.parse.failed") {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid JSON body",
+      errors: [{ field: "body", message: "Malformed JSON" }],
+    });
+  }
   return res.status(500).json({
     success: false,
     message: "Internal Server Error",

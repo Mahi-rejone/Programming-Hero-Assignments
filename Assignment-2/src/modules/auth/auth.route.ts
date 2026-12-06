@@ -15,5 +15,4 @@ router.post(
   validateRequest(authValidation.login_validation_schema),
   authController.login,
 );
-router.post("/refresh-token", authController.generateAccessToken);
 export const authRoute = router;

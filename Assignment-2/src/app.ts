@@ -8,7 +8,6 @@ import { authRoute } from "./modules/auth/auth.route";
 import notFound from "./middleware/route_not_found.middleware";
 import globalErrorHandler from "./middleware/globalErrorHandler";
 import {eventRouter} from "./modules/events/event.route";
-import cookieParser from "cookie-parser"
 import { bookingRoute } from "./modules/bookings/booking.route";
 import cors from "cors";
 
@@ -22,7 +21,6 @@ const corsOptions = {
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
 
 app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/events", eventRouter);
