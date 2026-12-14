@@ -1,14 +1,12 @@
-# EventHive â€“ Event & Ticket Booking API
+# EventHive – Event & Ticket Booking API
 
 A RESTful backend API for managing community events and ticket bookings. EventHive supports role-based access control, JWT authentication, event management, booking operations, and automatic seat inventory management.
 
 ## Live API
 
-**Base URL:** https://assignment-2-six-chi.vercel.app
-
-**API Prefix:** `/api/v1`
-
-**Health Check:** `GET /`
+- **Base URL:** https://assignment-2-six-chi.vercel.app
+- **API Prefix:** `/api/v1`
+- **Health Check:** `GET /`
 
 ## Features
 
@@ -45,6 +43,7 @@ A RESTful backend API for managing community events and ticket bookings. EventHi
 ## User Roles & Permissions
 
 ### Attendee
+
 - Register and log in.
 - Browse and search all events.
 - Book tickets for events.
@@ -52,6 +51,7 @@ A RESTful backend API for managing community events and ticket bookings. EventHi
 - Cancel personal bookings.
 
 ### Organizer
+
 - Access attendee permissions.
 - Create events.
 - Update events they created.
@@ -64,24 +64,24 @@ The application follows a modular, layered architecture.
 
 ```text
 Assignment-2/
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ config/
-â”‚   â”œâ”€â”€ db/
-â”‚   â”œâ”€â”€ middleware/
-â”‚   â”œâ”€â”€ modules/
-â”‚   â”‚   â”œâ”€â”€ auth/
-â”‚   â”‚   â”œâ”€â”€ events/
-â”‚   â”‚   â””â”€â”€ bookings/
-â”‚   â”œâ”€â”€ types/
-â”‚   â”œâ”€â”€ utils/
-â”‚   â”œâ”€â”€ app.ts
-â”‚   â””â”€â”€ server.ts
-â”œâ”€â”€ .env
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ package.json
-â”œâ”€â”€ tsconfig.json
-â””â”€â”€ README.md
+├── src/
+│   ├── config/
+│   ├── db/
+│   ├── middleware/
+│   ├── modules/
+│   │   ├── auth/
+│   │   ├── events/
+│   │   └── bookings/
+│   ├── types/
+│   ├── utils/
+│   ├── app.ts
+│   └── server.ts
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── README.md
 ```
 
 *This is an overview of the main application areas; individual filenames may vary.*
@@ -108,7 +108,7 @@ npm install
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root.
+Create a `.env` file in the project root:
 
 ```env
 PORT=5000
@@ -119,7 +119,7 @@ JWT_EXPIRES_IN=7d
 
 Replace the database connection string and JWT secret with your own values.
 
-**Never commit your actual `.env` file or expose database credentials and JWT secrets.**
+> **Never commit your actual `.env` file or expose database credentials and JWT secrets.**
 
 ### 5. Run the development server
 
@@ -141,7 +141,7 @@ Use the production start script configured in `package.json`.
 
 EventHive uses JSON Web Tokens (JWT) for authentication.
 
-After successful login, include the returned token in the `Authorization` header when accessing protected endpoints.
+After a successful login, include the returned token in the `Authorization` header when accessing protected endpoints:
 
 ```http
 Authorization: Bearer YOUR_JWT_TOKEN
@@ -306,6 +306,7 @@ Request body:
 ```
 
 The API:
+
 1. Checks whether the event exists.
 2. Prevents organizers from booking their own events.
 3. Rejects bookings for events that have already passed.
@@ -316,7 +317,7 @@ The API:
 Total price:
 
 ```text
-total_price = event.price Ã— tickets_booked
+total_price = event.price × tickets_booked
 ```
 
 #### Get User Bookings
@@ -332,6 +333,7 @@ Returns the authenticated user's booking history, newest first, including releva
 Only the owner of a booking can cancel it.
 
 Cancellation:
+
 - Rejects nonexistent bookings.
 - Rejects bookings belonging to another user.
 - Rejects already cancelled bookings.
@@ -450,10 +452,9 @@ The deployed application uses environment variables configured in the hosting pl
 
 **Mahi Rejone**
 
-GitHub: [Mahi-rejone](https://github.com/Mahi-rejone)
-
-Project Repository: [Programming-Hero-Assignments](https://github.com/Mahi-rejone/Programming-Hero-Assignments/tree/main/Assignment-2)
+- GitHub: [Mahi-rejone](https://github.com/Mahi-rejone)
+- Project Repository: [Programming-Hero-Assignments](https://github.com/Mahi-rejone/Programming-Hero-Assignments/tree/main/Assignment-2)
 
 ---
 
-*EventHive â€“ Event & Ticket Booking Platform | Programming Hero Assignment 2*
+*EventHive – Event & Ticket Booking Platform | Programming Hero Assignment 2*
