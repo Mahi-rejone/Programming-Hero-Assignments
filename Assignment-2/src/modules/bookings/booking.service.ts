@@ -21,7 +21,6 @@ const createBookingIntoDB = async (
     if (!event) {
       throw new AppError(404, "Event not found");
     }
-    console.log (event.organizer_id , attendeeId)
     if (Number(event.organizer_id) === attendeeId) {
       throw new AppError(
         403,

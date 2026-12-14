@@ -10,9 +10,7 @@ const auth = (...roles: Role[]) => {
     try {
       let token = req.headers.authorization?.trim();
       if (!token) {
-        return res
-          .status(401)
-          .json({ success: false, message: "Unauthorized: No token provided" });
+        throw new AppError(401, "Unauthorized: No token provided");
       }
       if (token.startsWith("Bearer ")) {
         token = token.slice(7, token.length).trim();
