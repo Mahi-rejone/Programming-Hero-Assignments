@@ -2,8 +2,6 @@
 
 EventHive is a backend platform where **organizers** create and manage events and **attendees** (or other organizers) book tickets. It handles authentication, role-based access, seat management, and booking cancellation, with strict business rules enforced at the database level.
 
-![EventHive API Screenshot](./docs/screenshot.png)
-<!-- Replace with a real screenshot: Postman collection, the 86/86 test run, or the live root URL response. Save it as docs/screenshot.png -->
 
 ---
 
@@ -12,9 +10,9 @@ EventHive is a backend platform where **organizers** create and manage events an
 | | |
 |---|---|
 | **Live API** | https://assignment-2-six-chi.vercel.app |
-| **GitHub Repository** | `<your-github-repo-link>` |
+| **GitHub Repository** | `https://github.com/Mahi-rejone/Programming-Hero-Assignments/tree/main/Assignment-2` |
 | **API Base URL** | `https://assignment-2-six-chi.vercel.app/api/v1` |
-| **Interview Video** | `<your-video-link>` |
+| **Interview Video** | `https://drive.google.com/drive/u/0/folders/1GksjUXO3tLuZocuYCGQYIDrVNGKzhhCg` |
 
 ---
 
