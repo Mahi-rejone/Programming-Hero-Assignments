@@ -6,7 +6,7 @@ Each assignment lives in its own folder with its own README.
 ## Assignments
 
 | # | Assignment | Topic | Folder |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | 1 | Problem Solving with TypeScript & OOP | TypeScript, OOP, problem solving | [assignment-1-typescript](./assignment-1) 
 | 2 | EventHive Backend | REST API with Express, TypeScript and PostgreSQL | [assignment-2-eventhive-backend](./Assignment-2) 
 | 3 | EventHive Database Design | ERD and SQL queries in PostgreSQL | [assignment-3-eventhive-database](./Assignment-3) 
