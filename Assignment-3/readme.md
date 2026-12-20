@@ -136,7 +136,7 @@ The result is sorted by revenue (highest first), then by event ID.
 
 ## Viva Video
 
-PASTE-YOUR-VIDEO-LINK-HERE
+[VIDEO-LINK](https://drive.google.com/drive/u/0/folders/1aVr7tFvDM2mz1mplqV6NCL26T0uDJ7Sy)
 
 ## Conclusion
 
