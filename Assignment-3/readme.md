@@ -79,7 +79,7 @@ Attributes:
 
 ## ERD
 
-[EventHive ERD](PASTE-YOUR-DRAWSQL-LINK-HERE)
+[EventHive ERD](https://drawsql.app/teams/mahi-rejone/diagrams/assignment-3)
 
 ## queries.sql Explanation
 
