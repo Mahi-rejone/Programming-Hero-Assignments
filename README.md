@@ -7,9 +7,9 @@ Each assignment lives in its own folder with its own README.
 
 | # | Assignment | Topic | Folder | Links |
 | --- | --- | --- | --- | --- |
-| 1 | Problem Solving with TypeScript & OOP | TypeScript, OOP, problem solving | [assignment-1-typescript](./assignment-1-typescript) | [Blog 1](./assignment-1-typescript) · [Blog 2](./assignment-1-typescript) |
-| 2 | EventHive Backend | REST API with Express, TypeScript and PostgreSQL | [assignment-2-eventhive-backend](./assignment-2-eventhive-backend) | [Live API](PASTE-LIVE-URL-HERE) · [Interview video](PASTE-VIDEO-LINK-HERE) |
-| 3 | EventHive Database Design | ERD and SQL queries in PostgreSQL | [assignment-3-eventhive-database](./assignment-3-eventhive-database) | [ERD](PASTE-DRAWSQL-LINK-HERE) · [Viva video](PASTE-VIDEO-LINK-HERE) |
+| 1 | Problem Solving with TypeScript & OOP | TypeScript, OOP, problem solving | [assignment-1-typescript](./assignment-1) 
+| 2 | EventHive Backend | REST API with Express, TypeScript and PostgreSQL | [assignment-2-eventhive-backend](./Assignment-2) 
+| 3 | EventHive Database Design | ERD and SQL queries in PostgreSQL | [assignment-3-eventhive-database](./Assignment-3) 
 
 ## Assignment 1 · TypeScript & OOP
 
